@@ -235,7 +235,10 @@ function ActionButton:AddCastOnKeyPressSupport(button)
 	bind:SetAttributeNoHandler("useparent-flyoutDirection", true)
 	bind:SetAttributeNoHandler("useparent-pressAndHoldAction", true)
 	bind:SetAttributeNoHandler("useparent-unit", true)
-	SecureHandlerSetFrameRef(bind, "owner", button)
+
+	-- needs the real frame. secure code can only store a handle, which the
+	-- click action can't use
+	bind:SetAttributeNoHandler("clickbutton", button)
 
 	bind:EnableMouseWheel()
 	bind:RegisterForClicks("AnyUp", "AnyDown")
@@ -244,10 +247,21 @@ function ActionButton:AddCastOnKeyPressSupport(button)
 
 	bind.SetOverrideBindings = bindButton_SetOverrideBindings
 
-	-- translate HOTKEY button "clicks" into LeftButton
+	-- HOTKEY -> LeftButton. flyouts need their own button to open, so those
+	-- click the owner instead (type click + clickbutton)
 	self:WrapScript(bind, "OnClick", [[
 		if button == "HOTKEY" then
+			if GetActionInfo(self:GetEffectiveAttribute("action")) == "flyout" then
+				self:SetAttribute("type", "click")
+
+				return "LeftButton", "flyout"
+			end
+
 			return "LeftButton"
+		end
+	]], [[
+		if message == "flyout" then
+			self:SetAttribute("type", "action")
 		end
 	]])
 
