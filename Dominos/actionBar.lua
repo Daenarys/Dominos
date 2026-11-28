@@ -35,10 +35,19 @@ ActionBar.mainbarOffsets = {
 			page6 = 5
 		}
 
-		if class == 'WARRIOR' then
-			pages.battle = 7
-			pages.defensive = 8
-			pages.berserker = 9
+		if i == 'DRUID' then
+			pages.cat = 6
+			pages.bear = 8
+			pages.moonkin = 9
+			pages.tree = 7
+		elseif i == 'PRIEST' then
+			pages.shadowform = 6
+		elseif i == 'ROGUE' then
+			pages.stealth = 6
+		elseif i == 'WARRIOR' then
+			pages.battle = 6
+			pages.defensive = 7
+			pages.berserker = 8
 		end
 
 		t[i] = pages

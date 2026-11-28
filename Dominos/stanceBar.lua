@@ -9,6 +9,10 @@ local L = LibStub('AceLocale-3.0'):GetLocale(AddonName)
 -- test to see if the player has a stance bar
 -- not the best looking, but I also don't need to keep it after I do the check
 if not ({
+	DRUID = true,
+	PALADIN = true,
+	PRIEST = true,
+	ROGUE = true,
 	WARRIOR = true,
 })[UnitClassBase('player')] then
 	return

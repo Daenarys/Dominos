@@ -99,7 +99,18 @@ end
 -- class
 local class = UnitClassBase('player')
 
-if class == 'WARRIOR' then
+if class == 'DRUID' then
+	addState('class', 'bear', '[bonusbar:3]', GetSpellName(5487))
+	addState('class', 'prowl', '[bonusbar:1,stealth]', GetSpellName(5215))
+	addState('class', 'cat', '[bonusbar:1]', GetSpellName(768))
+	addFormState('class', 'moonkin', 24858)
+	addFormState('class', 'travel', 783)
+	addFormState('class', 'aquatic', 1066)
+elseif class == 'PRIEST' then
+	addState('class', 'shadowform', '[form:1]', GetSpellName(15473))
+elseif class == 'ROGUE' then
+	addState('class', 'stealth', '[bonusbar:1]', GetSpellName(1784))
+elseif class == 'WARRIOR' then
 	addFormState('class', 'battle', 2457)
 	addFormState('class', 'defensive', 71)
 	addFormState('class', 'berserker', 2458)
