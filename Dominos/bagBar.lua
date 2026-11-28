@@ -138,8 +138,8 @@ function BagBarModule:RegisterButton(name)
 	button:SetSize(36, 36)
 	button:Hide()
 
-	if button.CircleMask then
-		button.CircleMask:Hide()
+	if button.Mask then
+		button.Mask:Hide()
 	end
 
 	if button.IconBorder then
@@ -168,9 +168,6 @@ function BagBarModule:RegisterButton(name)
 	hooksecurefunc(button, "UpdateTextures", updateTextures)
 
 	updateTextures(button)
-	MainMenuBarBackpackButtonIconTexture:SetAtlas("hud-backpack", false)
-	MainMenuBarBackpackButtonCount:ClearAllPoints()
-	MainMenuBarBackpackButtonCount:SetPoint("CENTER", 0, -10)
 
 	tinsert(BagButtons, button)
 end

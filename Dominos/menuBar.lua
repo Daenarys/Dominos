@@ -9,13 +9,13 @@ local L = LibStub('AceLocale-3.0'):GetLocale(AddonName)
 local MICRO_BUTTONS = {
 	"CharacterMicroButton",
 	"ProfessionMicroButton",
-	"PlayerSpellsMicroButton",
-	"AchievementMicroButton",
+	"TalentMicroButton",
+	"LegacyMicroButton",
 	"QuestLogMicroButton",
 	"GuildMicroButton",
 	"LFDMicroButton",
 	"CollectionsMicroButton",
-	"EJMicroButton",
+	"SpellbookMicroButton",
 	"StoreMicroButton",
 	"MainMenuMicroButton"
 }
@@ -23,13 +23,13 @@ local MICRO_BUTTONS = {
 local MICRO_BUTTON_NAMES = {
 	['CharacterMicroButton'] = CHARACTER_BUTTON,
 	['ProfessionMicroButton'] = PROFESSIONS_BUTTON,
-	['PlayerSpellsMicroButton'] = TALENTS_BUTTON,
-	['AchievementMicroButton'] = ACHIEVEMENT_BUTTON,
+	['TalentMicroButton'] = PLAYERSPELLS_BUTTON,
+	['LegacyMicroButton'] = LEGACY_BUTTON,
 	['QuestLogMicroButton'] = QUESTLOG_BUTTON,
 	['GuildMicroButton'] = LOOKINGFORGUILD,
 	['LFDMicroButton'] = DUNGEONS_BUTTON,
 	['CollectionsMicroButton'] = COLLECTIONS,
-	['EJMicroButton'] = ENCOUNTER_JOURNAL,
+	['SpellbookMicroButton'] = SPELLBOOK_BUTTON,
 	['StoreMicroButton'] = BLIZZARD_STORE,
 	['MainMenuMicroButton'] = MAINMENU_BUTTON
 }
@@ -56,13 +56,13 @@ function MenuBar:Skin(button)
 	local buttons = {
 		{button = CharacterMicroButton, name = 'Character'},
 		{button = ProfessionMicroButton, name = 'Spellbook'},
-		{button = PlayerSpellsMicroButton, name = 'Talents'},
-		{button = AchievementMicroButton, name = 'Achievement'},
+		{button = TalentMicroButton, name = 'Talents'},
+		{button = LegacyMicroButton, name = 'Achievement'},
 		{button = QuestLogMicroButton, name = 'Quest'},
 		{button = GuildMicroButton, name = 'Socials'},
 		{button = LFDMicroButton, name = 'LFG'},
 		{button = CollectionsMicroButton, name = 'Mounts'},
-		{button = EJMicroButton, name = 'EJ'},
+		{button = SpellbookMicroButton, name = 'EJ'},
 		{button = StoreMicroButton, name = 'BStore'},  
 		{button = MainMenuMicroButton, name = 'MainMenu'}
 	}
