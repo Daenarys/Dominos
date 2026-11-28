@@ -72,10 +72,24 @@ local AlertsBarModule = Dominos:NewModule('Alerts')
 function AlertsBarModule:Load()
 	if AlertFrame then
 		self.alertsBar = AlertsBar:New('alerts', AlertFrame)
+
+		AlertFrame.ignoreFramePositionManager = true
+		hooksecurefunc(AlertFrame, "UpdateAnchors", function()
+			if self.alertsBar then
+				self.alertsBar:RepositionChildFrame()
+			end
+		end)
 	end
 
 	if GroupLootContainer then
 		self.rollBar = AlertsBar:New('roll', GroupLootContainer, L.TipRollBar)
+
+		GroupLootContainer.ignoreFramePositionManager = true
+		hooksecurefunc(AlertFrame, "UpdateAnchors", function()
+			if self.rollBar then
+				self.rollBar:RepositionChildFrame()
+			end
+		end)
 	end
 end
 
@@ -88,25 +102,5 @@ function AlertsBarModule:Unload()
 	if self.rollBar then
 		self.rollBar:Free()
 		self.rollBar = nil
-	end
-end
-
-function AlertsBarModule:OnFirstLoad()
-	if AlertFrame then
-		AlertFrame.ignoreFramePositionManager = true
-		hooksecurefunc(AlertFrame, "UpdateAnchors", function()
-			if self.alertsBar then
-				self.alertsBar:RepositionChildFrame()
-			end
-		end)
-	end
-
-	if GroupLootContainer then
-		GroupLootContainer.ignoreFramePositionManager = true
-		hooksecurefunc(AlertFrame, "UpdateAnchors", function()
-			if self.rollBar then
-				self.rollBar:RepositionChildFrame()
-			end
-		end)
 	end
 end
