@@ -166,7 +166,7 @@ function BagBarModule:RegisterButton(name)
 		self.icon:SetTexCoord(0.06, 0.94, 0.06, 0.94)
 		self.SlotHighlightTexture:SetTexture("Interface\\Buttons\\CheckButtonHilight")
 		self.SlotHighlightTexture:SetBlendMode("ADD")
-		MainMenuBarBackpackButtonIconTexture:SetAtlas("hud-backpack", false)
+		MainMenuBarBackpackButtonIconTexture:SetTexture("Interface\\Buttons\\Button-Backpack-Up")
 	end
 
 	hooksecurefunc(button, "SetItemButtonQuality", ItemButtonMixin.SetItemButtonQuality)
