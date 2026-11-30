@@ -34,7 +34,6 @@ local function GetActionButtonCommand(id)
 end
 
 local function skinActionButton(self)
-	self.icon:SetTexCoord(0.06, 0.94, 0.06, 0.94)
 	self.NormalTexture:SetTexture([[Interface\Buttons\UI-Quickslot2]])
 	self.NormalTexture:ClearAllPoints()
 	self.NormalTexture:SetPoint("TOPLEFT", -15, 15)
@@ -51,40 +50,14 @@ local function skinActionButton(self)
 	self.CheckedTexture:SetBlendMode("ADD")
 	self.CheckedTexture:ClearAllPoints()
 	self.CheckedTexture:SetAllPoints()
-	self.NewActionTexture:SetSize(44, 44)
-	self.NewActionTexture:SetAtlas("bags-newitem")
-	self.NewActionTexture:SetBlendMode("ADD")
-	self.NewActionTexture:ClearAllPoints()
-	self.NewActionTexture:SetPoint("CENTER")
-	self.SpellHighlightTexture:SetSize(44, 44)
-	self.SpellHighlightTexture:SetAtlas("bags-newitem")
-	self.SpellHighlightTexture:SetBlendMode("ADD")
-	self.SpellHighlightTexture:ClearAllPoints()
-	self.SpellHighlightTexture:SetPoint("CENTER")
-	self.Border:SetSize(62, 62)
-	self.Border:SetTexture([[Interface\Buttons\UI-ActionButton-Border]])
-	self.Border:SetBlendMode("ADD")
-	self.Border:ClearAllPoints()
-	self.Border:SetPoint("CENTER")
-	self.Count:ClearAllPoints()
-	self.Count:SetPoint("BOTTOMRIGHT", -2, 2)
 	self.Flash:SetTexture([[Interface\Buttons\UI-QuickslotRed]])
 	self.Flash:ClearAllPoints()
 	self.Flash:SetAllPoints()
 	self.cooldown:SetBlingTexture("Interface\\Cooldown\\star4", 0.3, 0.6, 1, 0.8)
 	self.cooldown:SetSwipeColor(0, 0, 0, 0.8)
-	self.cooldown:ClearAllPoints()
-	self.cooldown:SetAllPoints()
 	self.chargeCooldown:SetEdgeTexture("Interface\\Cooldown\\edge")
-	self.chargeCooldown:ClearAllPoints()
-	self.chargeCooldown:SetAllPoints()
 	self.lossOfControlCooldown:SetEdgeTexture("Interface\\Cooldown\\edge-LoC")
 	self.lossOfControlCooldown:SetSwipeColor(0.17, 0, 0, 0.8)
-	self.lossOfControlCooldown:ClearAllPoints()
-	self.lossOfControlCooldown:SetAllPoints()
-	if self.IconMask then
-		self.IconMask:Hide()
-	end
 	if self.SlotBackground then
 		self.SlotBackground:Hide()
 	end
@@ -128,9 +101,6 @@ function ActionButtonMixin:OnCreate(id)
 
 	-- apply hooks for quick binding
 	Addon.BindableButton:AddQuickBindingSupport(self)
-
-	-- use pre 10.x button size
-	self:SetSize(36, 36)
 
 	-- apply button skin
 	skinActionButton(self)

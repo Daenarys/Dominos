@@ -82,11 +82,9 @@ function ActionBar:GetDefaults()
 	return {
 		point = 'BOTTOM',
 		x = 0,
-		y = 40 * (self.id - 1),
+		y = (ActionButton1:GetHeight()) * (self.id - 1),
 		pages = {},
-		spacing = 4,
-		padW = 2,
-		padH = 2,
+		spacing = 2,
 		numButtons = self:MaxLength()
 	}
 end
