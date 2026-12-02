@@ -142,6 +142,10 @@ function BagBarModule:RegisterButton(name)
 		button.CircleMask:Hide()
 	end
 
+	if button.Mask then
+		button.Mask:Hide()
+	end
+
 	if button.IconBorder then
 		button.IconBorder:SetSize(37, 37)
 	end
@@ -162,15 +166,15 @@ function BagBarModule:RegisterButton(name)
 		self.icon:SetTexCoord(0.06, 0.94, 0.06, 0.94)
 		self.SlotHighlightTexture:SetTexture("Interface\\Buttons\\CheckButtonHilight")
 		self.SlotHighlightTexture:SetBlendMode("ADD")
+		MainMenuBarBackpackButtonIconTexture:Show()
+		MainMenuBarBackpackButtonIconTexture:SetAtlas("hud-backpack", false)
+		MainMenuBarBackpackButton.FreeSlots:Show()
 	end
 
 	hooksecurefunc(button, "SetItemButtonQuality", ItemButtonMixin.SetItemButtonQuality)
 	hooksecurefunc(button, "UpdateTextures", updateTextures)
 
 	updateTextures(button)
-	MainMenuBarBackpackButtonIconTexture:SetAtlas("hud-backpack", false)
-	MainMenuBarBackpackButtonCount:ClearAllPoints()
-	MainMenuBarBackpackButtonCount:SetPoint("CENTER", 0, -10)
 
 	tinsert(BagButtons, button)
 end
