@@ -10,8 +10,8 @@ local PetMicroButtonFrame = PetBattleFrame and PetBattleFrame.BottomFrame.MicroB
 
 local MICRO_BUTTONS = {
 	CharacterMicroButton,
-	ProfessionMicroButton,
-	PlayerSpellsMicroButton,
+	SpellbookMicroButton,
+	TalentMicroButton,
 	AchievementMicroButton,
 	QuestLogMicroButton,
 	GuildMicroButton,
@@ -24,8 +24,8 @@ local MICRO_BUTTONS = {
 
 local MICRO_BUTTON_NAMES = {
 	['CharacterMicroButton'] = CHARACTER_BUTTON,
-	['ProfessionMicroButton'] = PROFESSIONS_BUTTON,
-	['PlayerSpellsMicroButton'] = TALENTS_BUTTON,
+	['SpellbookMicroButton'] = SPELLBOOK_ABILITIES_BUTTON,
+	['TalentMicroButton'] = PLAYERSPELLS_BUTTON,
 	['AchievementMicroButton'] = ACHIEVEMENT_BUTTON,
 	['QuestLogMicroButton'] = QUESTLOG_BUTTON,
 	['GuildMicroButton'] = LOOKINGFORGUILD,
