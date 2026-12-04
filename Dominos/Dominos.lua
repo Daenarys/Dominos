@@ -228,7 +228,7 @@ function Addon:GetDatabaseDefaults()
 			showEquippedItemBorders = true,
 			showTooltips = true,
 			showTooltipsCombat = true,
-			useOverrideUI = false,
+			useOverrideUI = true,
 
 			minimap = { hide = false },
 
@@ -1109,20 +1109,6 @@ function Addon:Defer(func, delay, arg1)
 			C_Timer.After(delay or 0, callback)
 		end
 	end
-end
-
---------------------------------------------------------------------------------
--- Extra's
---------------------------------------------------------------------------------
-
-if not (C_AddOns.IsAddOnLoaded("ClassicFrames")) then
-	hooksecurefunc(QueueStatusButton, "UpdateDefaultAnchor", function(self)
-		self:SetParent(MinimapBackdrop)
-		self:SetFrameLevel(6)
-		self:ClearAllPoints()
-		self:SetPoint("TOPLEFT", -8, -175)
-		self:SetScale(0.75)
-	end)
 end
 
 -- exports
