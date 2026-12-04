@@ -5,31 +5,24 @@
 local AddonName, Addon = ...
 local ActionButtonMixin = {}
 
+-- binding command prefix for each block of 12 action slots. Blocks not listed
+-- here (page 2, bonus bars, etc) have no Blizzard binding command
+local BINDING_PREFIXES = {
+	[0] = "ACTIONBUTTON", -- 1-12
+	[2] = "MULTIACTIONBAR3BUTTON", -- 25-36
+	[3] = "MULTIACTIONBAR4BUTTON", -- 37-48
+	[4] = "MULTIACTIONBAR2BUTTON", -- 49-60
+	[5] = "MULTIACTIONBAR1BUTTON", -- 61-72
+}
+
 local function GetActionButtonCommand(id)
-	-- 0
 	if id <= 0 then
 		return
-	-- 1
-	elseif id <= 12 then
-		return "ACTIONBUTTON" .. id
-	-- 2
-	elseif id <= 24 then
-		return
-	-- 3
-	elseif id <= 36 then
-		return "MULTIACTIONBAR3BUTTON" .. (id - 24)
-	-- 4
-	elseif id <= 48 then
-		return "MULTIACTIONBAR4BUTTON" .. (id - 36)
-	-- 5
-	elseif id <= 60 then
-		return "MULTIACTIONBAR2BUTTON" .. (id - 48)
-	-- 6
-	elseif id <= 72 then
-		return "MULTIACTIONBAR1BUTTON" .. (id - 60)
-	-- 7-10
-	elseif id <= 120 then
-		return
+	end
+
+	local prefix = BINDING_PREFIXES[math.floor((id - 1) / 12)]
+	if prefix then
+		return prefix .. ((id - 1) % 12 + 1)
 	end
 end
 
@@ -48,8 +41,10 @@ function ActionButtonMixin:OnCreate(id)
 
 	-- secure handlers
 	self:SetAttributeNoHandler('_childupdate-offset', [[
-		local offset = message or 0
-		local id = self:GetAttribute('index') + offset
+		local index = self:GetAttribute('index')
+		if not index then return end
+
+		local id = index + (message or 0)
 
 		if self:GetAttribute('action') ~= id then
 			self:SetAttribute('action', id)
@@ -58,15 +53,17 @@ function ActionButtonMixin:OnCreate(id)
 	]])
 
 	self:SetAttributeNoHandler("UpdateShown", [[
-		local show = (HasAction(self:GetAttribute("action")))
-			and not self:GetAttribute("statehidden")
-		local showgrid = self:GetAttribute("showgrid")
+		local show = false
 
-		if show or showgrid then
-			self:SetAlpha(1)
-		else
-			self:SetAlpha(0)
+		if not self:GetAttribute("statehidden") then
+			-- 0 is truthy in Lua, so test for it explicitly
+			local showgrid = self:GetAttribute("showgrid")
+
+			show = (showgrid and showgrid ~= 0)
+				or HasAction(self:GetAttribute("action"))
 		end
+
+		self:SetAlpha(show and 1 or 0)
 	]])
 
 	-- apply hooks for quick binding
@@ -85,9 +82,10 @@ end
 
 function ActionButtonMixin:SetFlyoutDirection(direction)
 	if InCombatLockdown() then return end
+	if self:GetAttribute("flyoutDirection") == direction then return end
 
+	-- the template's OnAttributeChanged handler updates the flyout
 	self:SetAttribute("flyoutDirection", direction)
-	self:UpdateFlyout()
 end
 
 function ActionButtonMixin:SetShowCountText(show)
@@ -124,46 +122,32 @@ ActionButton:Execute([[
 -- Action Button Construction
 --------------------------------------------------------------------------------
 
-local function GetActionButtonName(id)
-	if id <= 0 then
-		return
-	else
-		return ACTION_BUTTON_NAME_TEMPLATE:format(id)
-	end
-end
-
 local function SafeMixin(button, trait)
-	for k, v in pairs(trait) do
+	-- check every key first, so that a conflict can't leave a half mixed button
+	for k in pairs(trait) do
 		if rawget(button, k) ~= nil then
-			error(("%s[%q] has alrady been set"):format(button:GetName(), k), 2)
+			error(("%s[%q] has already been set"):format(button:GetName(), k), 2)
 		end
-
-		button[k] = v
 	end
+
+	Mixin(button, trait)
 end
 
 function ActionButton:GetOrCreateActionButton(id, parent)
-	local name = GetActionButtonName(id)
-	if name == nil then
-		error(("Invalid Action ID %q"):format(id))
+	if type(id) ~= "number" or id <= 0 then
+		error(("Invalid Action ID %s"):format(tostring(id)), 2)
 	end
 
+	local name = ACTION_BUTTON_NAME_TEMPLATE:format(id)
 	local button = _G[name]
-	local created = false
 
-	-- button not found, create a new one
-	if button == nil then
-		button = CreateFrame("CheckButton", name, parent, "ActionBarButtonTemplate")
+	-- already registered, nothing to do
+	if button and self.buttons[button] then
+		return button
+	end
 
-		-- add custom methods
-		SafeMixin(button, Addon.ActionButtonMixin)
-
-		-- initialize the button
-		button:OnCreate(id)
-		created = true
-	-- button found, but not yet registered, reuse
-	elseif self.buttons[button] == nil then
-		-- add custom methods
+	if button then
+		-- button found, but not yet registered, reuse
 		SafeMixin(button, Addon.ActionButtonMixin)
 
 		-- reset the id of a button to zero to avoid triggering the paging
@@ -173,27 +157,26 @@ function ActionButton:GetOrCreateActionButton(id, parent)
 
 		-- drop the reference to the bar's original parent, which would otherwise
 		-- call thing we do not want
-		button.Bar = nil
-
-		-- initialize the button
-		button:OnCreate(id)
-		created = true
+		button.bar = nil
+	else
+		button = CreateFrame("CheckButton", name, parent, "ActionBarButtonTemplate")
+		SafeMixin(button, Addon.ActionButtonMixin)
 	end
 
-	if created then
-		-- add secure handlers
-		self:AddCastOnKeyPressSupport(button)
+	-- initialize the button
+	button:OnCreate(id)
 
-		-- register the button with the controller
-		self:SetFrameRef("add", button)
+	-- add secure handlers
+	self:AddCastOnKeyPressSupport(button)
 
-		self:Execute([[
-			local b = self:GetFrameRef("add")
-			ActionButton[b] = b:GetAttribute("action") or 0
-		]])
+	-- register the button with the controller
+	self:SetFrameRef("add", button)
+	self:Execute([[
+		local b = self:GetFrameRef("add")
+		ActionButton[b] = b:GetAttribute("action") or 0
+	]])
 
-		self.buttons[button] = 0
-	end
+	self.buttons[button] = 0
 
 	return button
 end
@@ -202,15 +185,14 @@ end
 -- the button's hotkey
 local function bindButton_PreClick(self, _, down)
 	local owner = self:GetParent()
+	local from, to = "PUSHED", "NORMAL"
 
 	if down then
-		if owner:GetButtonState() == "NORMAL" then
-			owner:SetButtonState("PUSHED")
-		end
-	else
-		if owner:GetButtonState() == "PUSHED" then
-			owner:SetButtonState("NORMAL")
-		end
+		from, to = to, from
+	end
+
+	if owner:GetButtonState() == from then
+		owner:SetButtonState(to)
 	end
 end
 
