@@ -10,8 +10,8 @@ local PetMicroButtonFrame = PetBattleFrame and PetBattleFrame.BottomFrame.MicroB
 
 local MICRO_BUTTONS = {
 	CharacterMicroButton,
-	SpellbookMicroButton,
-	TalentMicroButton,
+	ProfessionMicroButton ,
+	PlayerSpellsMicroButton,
 	AchievementMicroButton,
 	QuestLogMicroButton,
 	GuildMicroButton,
@@ -24,8 +24,8 @@ local MICRO_BUTTONS = {
 
 local MICRO_BUTTON_NAMES = {
 	['CharacterMicroButton'] = CHARACTER_BUTTON,
-	['SpellbookMicroButton'] = SPELLBOOK_ABILITIES_BUTTON,
-	['TalentMicroButton'] = PLAYERSPELLS_BUTTON,
+	['ProfessionMicroButton'] = PROFESSIONS_BUTTON,
+	['PlayerSpellsMicroButton'] = PLAYERSPELLS_BUTTON,
 	['AchievementMicroButton'] = ACHIEVEMENT_BUTTON,
 	['QuestLogMicroButton'] = QUESTLOG_BUTTON,
 	['GuildMicroButton'] = LOOKINGFORGUILD,
@@ -116,46 +116,21 @@ function MenuBar:IsMenuButtonEnabled(button)
 end
 
 function MenuBar:Layout()
-	for _, button in pairs(MICRO_BUTTONS) do
+	local parent = MicroMenu:GetParent()
+	local borrowed = parent ~= MicroMenuContainer and parent:IsVisible()
+
+	for _, button in ipairs(MicroMenu.addedButtons) do
+		button:SetParent(self)
 		button:Hide()
 	end
 
-	if OverrideActionBar and OverrideActionBar:IsVisible() then
+	if borrowed then
 		for i, button in ipairs(MICRO_BUTTONS) do
-			button:ClearAllPoints()
-			button:SetParent(OverrideActionBar)
-			button:SetScale(0.8)
-
-			if i == 1 then
-				local x, y = OverrideActionBar:GetMicroButtonAnchor()
-				button:SetPoint('BOTTOMLEFT', x + button:GetWidth(), y + button:GetHeight())
-			elseif i == 7 then
-				button:SetPoint('TOPLEFT', MICRO_BUTTONS[1], 'BOTTOMLEFT', 0, 0)
-			else
-				button:SetPoint('BOTTOMLEFT', MICRO_BUTTONS[i - 1], 'BOTTOMRIGHT', 0, 0)
-			end
-
-			button:Show()
-		end
-	elseif PetMicroButtonFrame and PetMicroButtonFrame:IsVisible() then
-		for i, button in ipairs(MICRO_BUTTONS) do
-			button:ClearAllPoints()
-			button:SetParent(PetMicroButtonFrame)
-			button:SetScale(1)
-
-			if i == 1 then
-				button:SetPoint('TOPLEFT', -17, 9)
-			elseif i == 7 then
-				button:SetPoint('TOPLEFT', MICRO_BUTTONS[1], 'BOTTOMLEFT', 0, 6)
-			else
-				button:SetPoint('TOPLEFT', MICRO_BUTTONS[i - 1], 'TOPRIGHT', -5, 0)
-			end
-
+			button:SetParent(MicroMenu)
 			button:Show()
 		end
 	else
 		for _, button in pairs(self.buttons) do
-			button:SetScale(1)
 			button:Show()
 		end
 
